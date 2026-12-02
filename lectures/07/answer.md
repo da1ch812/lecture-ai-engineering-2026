@@ -8,13 +8,62 @@
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
+  # aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "wLaoooYIl62rRhr3LpcUN2ME5TSAPDCbkJJ6kz9TmP8="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
 
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：website_bucket_name = "simplechat-web-df7c679398ee5041e75c963ae1"
+- STEP 4 の `cloudfront_distribution_id`："EXRSCIR4X5UL7"
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/1.1 401 Unauthorized
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
+2026-12-02T05:11:27.003000+00:00 2026/12/02/[$LATEST]5c1fd1beb89f4c5ca5b33fb33e885435 Using model: us.amazon.nova-lite-v1:0
+2026-12-02T05:11:28.392000+00:00 2026/12/02/[$LATEST]5c1fd1beb89f4c5ca5b33fb33e885435 Bedrock response: {"output": {"message": {"content": [{"text": "申し訳ありませんが、リアルタイムの天気情報は提供できません。しかし、天気予報をチェックする方法はいくつかあります：\n\n1. **ウェブブラウザ**: 天気予報サイト（例：Yahoo!天気、ウェザーニュースなど）にアクセス。\n2. **スマートフォン**: 天気アプリを開く。\n3. **音声アシスタント**: GoogleアシスタントやAmazon Alexaなどを使って、「明日の天気はどうですか？」と尋ねてみてください。\n\nこれらの方法で明日の天気を確認してみてください！"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 45, "outputTokens": 122, "totalTokens": 167, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-02T05:11:28.404000+00:00 2026/12/02/[$LATEST]5c1fd1beb89f4c5ca5b33fb33e885435 REPORT RequestId: f2a0ded1-32d5-48b7-b110-3928d5f51067    Duration: 1405.60 ms   Billed Duration: 1406 ms        Memory Size: 128 MB     Max Memory Used: 90 MB
 
 ```text
 
